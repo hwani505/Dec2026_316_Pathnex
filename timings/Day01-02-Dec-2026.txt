@@ -1,0 +1,8 @@
+
+
+1 hour - devops lecture - DevOps syllabus
+1 hours - aws and git setup
+3 hours - Watched Pathnex youtube video on Github to EC2 in 20minutes
+1 hour - IP address and its classes and ranges, URL
+30 minutes - coding
+
