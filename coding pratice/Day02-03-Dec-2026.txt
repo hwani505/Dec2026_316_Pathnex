@@ -1,25 +1,24 @@
-Coding Task - Day 02 — Services & Tags
+Coding Task Day 03 — Ansible, Terraform & Kubernetes Basics
 
-1) Ansible — Install & Enable Nginx
+1) Ansible — Install Apache and Start Service
 
-- name: Install and start Nginx on Pathnex
+- name: Install and Start Apache
   hosts: all
   become: yes
-
   tasks:
-    - name: Install nginx
+    - name: Install apache
       yum:
-        name: nginx
+        name: httpd
         state: present
 
-    - name: Enable nginx
+    - name: Start apache
       service:
-        name: nginx
+        name: httpd
         state: started
         enabled: yes
 
 
-2) Terraform — EC2 with Tags (r5.2xlarge)
+2)Terraform — EC2 Instance (t3.medium)
 
 provider "aws" {
   region = "us-east-1"
@@ -27,24 +26,20 @@ provider "aws" {
 
 resource "aws_instance" "PathnexEC2" {
   ami           = "ami-0abcd1234abcd1234"
-  instance_type = "r5.2xlarge"
-
+  instance_type = "t3.medium"
   tags = {
-    Name        = "Pathnex-Server"
-    Environment = "Training"
-    Owner       = "PathnexStudent"
+    Name = "Pathnex-T3"
   }
 }
 
-
-3) Kubernetes — Deployment with 2 Replicas
+3) Kubernetes — Create a ReplicaSet with 3 Replicas
 
 apiVersion: apps/v1
-kind: Deployment
+kind: ReplicaSet
 metadata:
-  name: pathnex-deployment
+  name: pathnex-replicaset
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: pathnex-app
@@ -59,20 +54,26 @@ spec:
           ports:
             - containerPort: 80
 
-
-4) Shell Script — Disk Usage
+4) Shell Script — User Info
 
 #!/bin/bash
-df -h
+echo "Current user: $(whoami)"
+echo "Current user groups: $(groups)"
 
-5) Docker
 
-# Docker Images
-docker pull ubuntu
-docker images
-docker ps -a
 
-# Docker File
-FROM ubuntu:22.04
-RUN apt update
-CMD ["echo", "Hello Pathnex"]
+5) Docker File for Nginx Web Server
+
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+
+# HTML
+<h1>Hello Pathnex</h1>
+
+# Bash
+# Real Path
+/usr/share/nginx/html
+
+# Bash
+docker build -t pathnex-nginx .
+docker run -d -p 80:80 pathnex-nginx
