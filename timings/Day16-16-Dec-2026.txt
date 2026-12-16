@@ -1,0 +1,11 @@
+
+
+Today's Task
+
+3hours kubernetes theory and pratice
+30minutes Coding Task
+1hour Introduction Practice
+
+Tommorrow's Task
+
+Kubernetes with Helm Session
