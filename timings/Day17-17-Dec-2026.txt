@@ -1,0 +1,12 @@
+
+
+Today's Task
+1hour Revise Kubernetes Concepts
+2hours Pratice Helm with Kubernetes
+1hour Revise Linux and Git Commands
+30minutes Coding Task
+30minutes Introduction Pratice
+
+
+Tommorrow's Tasl
+Kubernetes Session with ArgoCD
