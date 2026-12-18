@@ -1,0 +1,9 @@
+
+
+Today's Task
+
+1hour Revise Kubernetes and Helm
+2hours Pratice ArgoCD with K8s and Helm
+30minutes Coding Task
+30minutes Introduction Task
+
